@@ -1,0 +1,27 @@
+{
+  "name": "objets-perdus-trouves",
+  "version": "1.0.0",
+  "description": "Système centralisé de gestion des objets perdus et trouvés",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jasmina12345R/Objets-Perdus-Trouves.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jasmina12345R/Objets-Perdus-Trouves/issues"
+  },
+  "homepage": "https://github.com/jasmina12345R/Objets-Perdus-Trouves#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^6.0.1"
+  }
+}
