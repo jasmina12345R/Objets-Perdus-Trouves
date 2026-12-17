@@ -34,4 +34,10 @@ async function startServer() {
     }
 }
 
+// Afficher le formulaire de déclaration de perte
+app.get('/declaration-perte', (req, res) => {
+    res.sendFile(
+        path.join(__dirname, 'views', 'declaration-perte.html')
+    );
+});
 startServer();
