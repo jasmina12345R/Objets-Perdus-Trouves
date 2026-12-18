@@ -1,5 +1,5 @@
 require('dotenv').config();
-
+const perteRoutes = require('./routes/perteRoutes');
 const express = require('express');
 const path = require('path');
 const connectDB = require('./db/database');
@@ -40,4 +40,24 @@ app.get('/declaration-perte', (req, res) => {
         path.join(__dirname, 'views', 'declaration-perte.html')
     );
 });
+// Récupérer les catégories depuis SQLite
+app.get('/api/categories', async (req, res) => {
+    try {
+        const db = req.app.locals.db;
+
+        const categories = await db.all(
+            'SELECT * FROM Categorie ORDER BY libelle'
+        );
+
+        res.json(categories);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: 'Erreur lors du chargement des catégories'
+        });
+    }
+});
+app.use('/api', perteRoutes);
 startServer();
