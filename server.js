@@ -1,8 +1,10 @@
 require('dotenv').config();
 
 const express = require('express');
+const session = require('express-session');
 const path = require('path');
 const connectDB = require('./db/database');
+const connexionRoutes = require('./routes/connexionRoutes');
 const objetsRoutes = require('./routes/objets'); // Route de recherche et filtrage
 
 const app = express();
@@ -12,10 +14,24 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Fichiers statiques (ex. public/recherche.html)
+// Configuration des sessions
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        maxAge: 1000 * 60 * 60
+    }
+}));
+
+// Fichiers statiques
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Branchement de l'API des objets (ex. /api/objets/recherche)
+// Routes de connexion
+app.use(connexionRoutes);
+
+// Branchement de l'API des objets
 app.use('/api/objets', objetsRoutes);
 
 // Page d'accueil
