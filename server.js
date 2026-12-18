@@ -1,8 +1,11 @@
 require('dotenv').config();
 const perteRoutes = require('./routes/perteRoutes');
 const express = require('express');
+const session = require('express-session');
 const path = require('path');
 const connectDB = require('./db/database');
+const connexionRoutes = require('./routes/connexionRoutes');
+const objetsRoutes = require('./routes/objets'); // Route de recherche et filtrage
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,8 +14,25 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Configuration des sessions
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        maxAge: 1000 * 60 * 60
+    }
+}));
+
 // Fichiers statiques
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Routes de connexion
+app.use(connexionRoutes);
+
+// Branchement de l'API des objets
+app.use('/api/objets', objetsRoutes);
 
 // Page d'accueil
 app.get('/', (req, res) => {
