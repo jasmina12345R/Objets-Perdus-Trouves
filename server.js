@@ -3,6 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const connectDB = require('./db/database');
+const declarationRoutes = require('./routes/declarationRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -13,6 +14,9 @@ app.use(express.urlencoded({ extended: true }));
 
 // Fichiers statiques
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Routes
+app.use('/api/declarations', declarationRoutes);
 
 // Page d'accueil
 app.get('/', (req, res) => {
