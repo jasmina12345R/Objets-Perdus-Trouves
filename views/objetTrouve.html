@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Déclarer un objet trouvé</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f9;
+            margin: 0;
+            padding: 40px 15px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #23436b;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #34495e;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            font-size: 15px;
+            background-color: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3478c5;
+            box-shadow: 0 0 0 2px rgba(52, 120, 197, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .required {
+            color: #d9534f;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        #message {
+            display: none;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            line-height: 1.5;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #2868a8;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #1d4f82;
+        }
+
+        button:disabled {
+            background-color: #999;
+            cursor: not-allowed;
+        }
+
+        .retour {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2868a8;
+            text-decoration: none;
+        }
+
+        .retour:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 22px;
+            }
+
+            body {
+                padding: 20px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Objet trouvé</h1>
+
+        <p class="intro">
+            Vous avez trouvé un objet ?
+            Remplissez ce formulaire pour signaler votre découverte.
+        </p>
+
+        <div id="message" role="alert"></div>
+
+        <form id="formulaireObjet" action="/objet-trouve" method="POST">
+
+            <div class="form-group">
+                <label for="nom">
+                    Nom de l'objet <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="nom"
+                    name="nom"
+                    placeholder="Exemple : Téléphone Samsung"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="categorie">
+                    Catégorie <span class="required">*</span>
+                </label>
+
+                <select id="categorie" name="categorie" required>
+                    <option value="">Choisir une catégorie</option>
+                    <option value="Électronique">Électronique</option>
+                    <option value="Vêtements">Vêtements</option>
+                    <option value="Accessoires">Accessoires</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Clés">Clés</option>
+                    <option value="Autres">Autres</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="couleur">Couleur</label>
+
+                <input
+                    type="text"
+                    id="couleur"
+                    name="couleur"
+                    placeholder="Exemple : Noir"
+                    maxlength="50"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="description">
+                    Description <span class="required">*</span>
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="4"
+                    minlength="10"
+                    maxlength="500"
+                    placeholder="Décrivez l'objet trouvé..."
+                    required
+                ></textarea>
+
+                <p class="note">
+                    Minimum 10 caractères et maximum 500 caractères.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="dateDecouverte">
+                    Date de découverte <span class="required">*</span>
+                </label>
+
+                <input
+                    type="date"
+                    id="dateDecouverte"
+                    name="dateDecouverte"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="lieuDecouverte">
+                    Lieu de découverte <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="lieuDecouverte"
+                    name="lieuDecouverte"
+                    placeholder="Exemple : Collège La Cité"
+                    minlength="3"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <button type="submit" id="bouton">
+                Déclarer l'objet trouvé
+            </button>
+
+        </form>
+
+        <a href="/" class="retour">Retour à l'accueil</a>
+
+    </div>
+
+    <script>
+        const formulaire = document.getElementById('formulaireObjet');
+        const message = document.getElementById('message');
+        const bouton = document.getElementById('bouton');
+
+        formulaire.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            message.style.display = 'none';
+            bouton.disabled = true;
+            bouton.textContent = 'Envoi en cours...';
+
+            const donnees = new FormData(formulaire);
+            const objet = Object.fromEntries(donnees.entries());
+
+            try {
+                const reponse = await fetch('/objet-trouve', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(objet)
+                });
+
+                const resultat = await reponse.json();
+
+                message.style.display = 'block';
+
+                if (reponse.ok && resultat.succes) {
+                    message.style.backgroundColor = '#d4edda';
+                    message.style.color = '#155724';
+                    message.textContent =
+                        'Votre déclaration a été validée avec succès !';
+
+                    formulaire.reset();
+                } else {
+                    message.style.backgroundColor = '#f8d7da';
+                    message.style.color = '#721c24';
+
+                    const erreurs = resultat.erreurs || [
+                        resultat.message || 'Une erreur est survenue.'
+                    ];
+
+                    message.textContent = erreurs.join(' ');
+                }
+
+            } catch (erreur) {
+                message.style.display = 'block';
+                message.style.backgroundColor = '#f8d7da';
+                message.style.color = '#721c24';
+                message.textContent =
+                    'Impossible de contacter le serveur. Réessayez.';
+            } finally {
+                bouton.disabled = false;
+                bouton.textContent = "Déclarer l'objet trouvé";
+            }
+        });
+    </script>
+
+</body>
+</html>
