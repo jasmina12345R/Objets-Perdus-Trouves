@@ -59,3 +59,19 @@ CREATE TABLE IF NOT EXISTS Photo (
     idObjet INTEGER NOT NULL,
     FOREIGN KEY (idObjet) REFERENCES Objet(id)
 );
+-- Catégories disponibles par défaut
+INSERT OR IGNORE INTO Categorie (libelle) VALUES
+('Électronique'),
+('Documents'),
+('Clés'),
+('Vêtements'),
+('Bijoux'),
+('Sacs et accessoires'),
+('Portefeuilles'),
+('Autres');
+
+
+
+INSERT OR IGNORE INTO Utilisateur
+(nom, courriel, motDePasse)
+VALUES ('Test', 'test@example.com', 'TEST_INVALIDE');

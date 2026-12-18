@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Déclarer un objet perdu</title>
+   <script src="/Js/declaration-perte.js" defer></script>
+    <link rel="stylesheet" href="/CSS/declaration-perte.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <h1>Déclarer un objet perdu</h1>
+
+        <p>Veuillez remplir les informations concernant votre objet perdu.</p>
+
+        <form id="formPerte">
+
+            <label for="nom">Nom de l'objet :</label>
+            <input type="text" id="nom" name="nom" required>
+
+            <label for="categorie">Catégorie :</label>
+            <select id="categorie" name="idCategorie" required>
+                <option value="">Sélectionner une catégorie</option>
+            </select>
+
+            <label for="couleur">Couleur :</label>
+            <input type="text" id="couleur" name="couleur">
+
+            <label for="description">Description :</label>
+            <textarea id="description" name="description" required></textarea>
+
+            <label for="datePerte">Date de perte :</label>
+            <input type="date" id="datePerte" name="datePerte" required>
+
+            <label for="lieuPerte">Lieu de perte :</label>
+            <input type="text" id="lieuPerte" name="lieuPerte" required>
+
+            <button type="submit">Déclarer l'objet perdu</button>
+
+            <button type="reset">Annuler</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </main>
+
+</body>
+</html>

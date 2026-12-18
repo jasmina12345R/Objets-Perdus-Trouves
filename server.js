@@ -1,5 +1,5 @@
 require('dotenv').config();
-
+const perteRoutes = require('./routes/perteRoutes');
 const express = require('express');
 const session = require('express-session');
 const path = require('path');
@@ -54,4 +54,30 @@ async function startServer() {
     }
 }
 
+// Afficher le formulaire de déclaration de perte
+app.get('/declaration-perte', (req, res) => {
+    res.sendFile(
+        path.join(__dirname, 'views', 'declaration-perte.html')
+    );
+});
+// Récupérer les catégories depuis SQLite
+app.get('/api/categories', async (req, res) => {
+    try {
+        const db = req.app.locals.db;
+
+        const categories = await db.all(
+            'SELECT * FROM Categorie ORDER BY libelle'
+        );
+
+        res.json(categories);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: 'Erreur lors du chargement des catégories'
+        });
+    }
+});
+app.use('/api', perteRoutes);
 startServer();
