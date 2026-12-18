@@ -8,9 +8,9 @@ rectangle "Objets-Perdus-Trouves" {
 
   usecase "Rechercher un objet" as UC1
 
-  usecase "Filtrer par mot-clÃ© (q)" as UC2
+  usecase "Filtrer par mot-clé (q)" as UC2
 
-  usecase "Filtrer par catÃ©gorie" as UC3
+  usecase "Filtrer par catégorie" as UC3
 
   usecase "Filtrer par couleur" as UC4
 
@@ -20,9 +20,9 @@ rectangle "Objets-Perdus-Trouves" {
 
   usecase "Filtrer par date" as UC7
 
-  usecase "Consulter les rÃ©sultats" as UC8
+  usecase "Consulter les résultats" as UC8
 
-  usecase "Afficher 'Aucun rÃ©sultat'" as UC9
+  usecase "Afficher 'Aucun résultat'" as UC9
 
   usecase "Afficher erreur\\n(400 / 500)" as UC10
 
